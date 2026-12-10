@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore
+        run: dotnet restore Kanso.sln
+
+      - name: Build
+        run: dotnet build Kanso.sln -c Release --no-restore -warnaserror
+
+      - name: Test
+        run: dotnet test Kanso.sln -c Release --no-build --verbosity normal
+
+      - name: Publish
+        run: dotnet publish src/Kanso/Kanso.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o artifacts/win-x64
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kanso-win-x64
+          path: artifacts/win-x64

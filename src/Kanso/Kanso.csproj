@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>kanso.ico</ApplicationIcon>
+    <AssemblyName>Kanso</AssemblyName>
+    <RootNamespace>Kanso</RootNamespace>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Version>0.1.0</Version>
+    <Product>Kanso</Product>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <Description>Open-source desktop organizer for Windows with shaded icon groups, folder mirrors, tabs, and rules.</Description>
+    <!-- Precompiled code for publish: less JIT work on the cold start at sign-in. -->
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <!-- WFO0003: WPF requires PerMonitorV2 in app.manifest because Program.Main does not call WinForms ApplicationConfiguration.Initialize(). -->
+    <NoWarn>$(NoWarn);CA1416;WFAC010;WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="kanso.ico" LogicalName="Kanso.kanso.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Kanso.Tests" />
+  </ItemGroup>
+
+</Project>
